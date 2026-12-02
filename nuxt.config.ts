@@ -7,6 +7,15 @@ export default defineNuxtConfig({
     name: "Eagle Valley Sitters"
   },
 
+  // The owner portal is private: keep it out of the sitemap and search results.
+  sitemap: {
+    exclude: ['/portal/**'],
+  },
+
+  routeRules: {
+    '/portal/**': { robots: false },
+  },
+
   runtimeConfig: {
     public: {
       firebaseApiKey: process.env.NUXT_PUBLIC_FIREBASE_API_KEY,
