@@ -18,7 +18,7 @@
               <h4>Why Choose Eagle Valley Sitters? </h4>
               <ul style="margin-left: 30px; size: 16px; line-height: 2em;">
                 <li>We are a small, locally owned and operated business that knows all of our sitters personally. </li>
-                <li>Using our expertise and experience, we can match you with the best sitter from our team to meet your family’s unique needs. We work hard to ensure that you can have peace of mind leaving your children or pets with qualified sitters.</li> 
+                <li>Using our expertise and experience, we can match you with the best sitter from our team to meet your family’s unique needs. We work hard to ensure that you can have peace of mind leaving your children{{ features.petSitting ? ' or pets' : '' }} with qualified sitters.</li> 
                 <li>All of our sitters possess a minimum of 2 years professional, verified experience.</li>
                 <li>Where possible, we aim to provide the same sitter across multiple bookings. We understand consistency is important for our clients and work to ensure a seamless experience.</li>
               </ul>
@@ -55,7 +55,7 @@
               <br /><br />
 
               <h4>Is there a minimum booking length?</h4>
-              <p>Yes, for babysitting the minimum is 4 hours. For pet sitting and dog walking we charge a 1 hour minimum.</p>
+              <p>Yes, for babysitting the minimum is 4 hours.<template v-if="features.petSitting"> For pet sitting and dog walking we charge a 1 hour minimum.</template></p>
               <br /><br />
 
               <h4>What is your holiday pricing?</h4>
@@ -103,6 +103,10 @@ li {
   margin-bottom: 1em;
 }
 </style>
+
+<script setup>
+const { features } = useAppConfig()
+</script>
 
 <script>
 import ContactForm from "../components/ContactForm.vue";

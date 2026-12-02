@@ -37,7 +37,7 @@
             <div class="col-md-4 media text-center">
               <i class="flaticon-school"></i>
               <div class="media-body">
-                <EditableContent content-key="about.feature2" label="Feature: Safety First" :fallback="'<h5 class=&quot;media-heading&quot;>Safety First</h5><p>Safety is one of our top priorities. Our sitters are insured, CPR certified, and background checked.</p>'" />
+                <EditableContent content-key="about.feature2" label="Feature: Safety First" :fallback="'<h5 class=&quot;media-heading&quot;>Safety First</h5><p>Safety is one of our top priorities. Our sitters are CPR certified and background checked.</p>'" />
               </div>
             </div>
             <div class="col-md-4 media text-center">
@@ -67,7 +67,8 @@
 </template>
 
 <script setup lang="ts">
-const aboutBodyFallback = `<p>Eagle Valley Sitters is committed to being the #1 babysitting and pet sitting service in Eagle and Summit counties of Colorado. With the most qualified and experienced sitters, we can provide each of our clients with a truly top-tier experience</p><p>Owned by a former professional nanny, using our expertise, we match you with the best sitter to meet your family's unique needs</p><p>We are a small, locally run business, that knows each and every one of our sitters. We're passionate about what we do, and we aim to give our clients peace of mind when leaving their children (or pets!) in our care.</p>`
+const { features } = useAppConfig()
+const aboutBodyFallback = `<p>Eagle Valley Sitters is committed to being the #1 babysitting${features.petSitting ? ' and pet sitting' : ''} service in Eagle and Summit counties of Colorado. With the most qualified and experienced sitters, we can provide each of our clients with a truly top-tier experience</p><p>Owned by a former professional nanny, using our expertise, we match you with the best sitter to meet your family's unique needs</p><p>We are a small, locally run business, that knows each and every one of our sitters. We're passionate about what we do, and we aim to give our clients peace of mind when leaving their children${features.petSitting ? ' (or pets!)' : ''} in our care.</p>`
 
 onMounted(() => {
   ;(window as any).$?.('#owl-testimonials').owlCarousel?.({

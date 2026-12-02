@@ -12,7 +12,7 @@
       <NuxtLink to="/portal/edit-rates" class="dash-card">
         <div class="dash-card-icon">💰</div>
         <h3>Edit Rates</h3>
-        <p>Update babysitting, pet sitting, and booking fee pricing.</p>
+        <p>Update babysitting{{ features.petSitting ? ', pet sitting,' : '' }} and booking fee pricing.</p>
       </NuxtLink>
 
       <div class="dash-card dash-card-soon">
@@ -40,6 +40,7 @@
 </template>
 
 <script setup lang="ts">
+const { features } = useAppConfig()
 definePageMeta({ layout: 'portal', middleware: 'portal-auth' })
 const { user } = useAuth()
 </script>

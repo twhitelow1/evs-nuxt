@@ -52,7 +52,7 @@
                <!-- End Child Rates-->
 
                <!-- Pet Rates-->
-               <div class="col-md-12 text-center flex-fill mb-5">
+               <div v-if="features.petSitting" class="col-md-12 text-center flex-fill mb-5">
                   <div class="pricing pricing-palden">
                      <div class="pricing-item pricing-item-featured justify-content-center col-lg-12 col-md-12 col-sm-12">
                         <div class="pricing-deco">
@@ -110,6 +110,7 @@
 </template>
 
 <script setup lang="ts">
+const { features } = useAppConfig()
 const { rates, fetchRates } = useRates()
 const r = rates
 
