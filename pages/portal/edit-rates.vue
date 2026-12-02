@@ -65,7 +65,7 @@
       </section>
 
       <!-- Pet Sitting -->
-      <section class="rate-section">
+      <section v-if="features.petSitting" class="rate-section">
         <h2>Pet Sitting Rates</h2>
         <div class="rate-grid">
           <div class="rate-field">
@@ -96,6 +96,7 @@
 </template>
 
 <script setup lang="ts">
+const { features } = useAppConfig()
 import { DEFAULT_RATES, type RatesData } from '~/composables/useRates'
 
 definePageMeta({ layout: 'portal', middleware: 'portal-auth' })

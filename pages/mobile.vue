@@ -75,7 +75,7 @@
                         <p>Download the Eagle Valley Sitters App and receive 10% off your first booking made through the app.*</p>
                         
                         <p>You can view your sitters profile and contact details, send messages and important information to the sitter, create and cancel bookings, and leave a review or a tip for your sitter.all in one place. It's that easy! </p>
-                        <p>The Eagle Valley Sitters app streamlines booking babysitters, dog walkers, and pet sitters.</p>
+                        <p>The Eagle Valley Sitters app streamlines booking {{ features.petSitting ? 'babysitters, dog walkers, and pet sitters' : 'babysitters' }}.</p>
                         <p>From the Eagle Valley Sitters app, you can:</p>
                         <ul>
                             <li>View your sitter’s profile and contact details</li>
@@ -85,7 +85,7 @@
                             <li>Leave reviews and tips for your sitter.</li> 
                         </ul>
                         <p>All in one place. It's that easy!</p>
-                        <p class="text-italic-small"> *excluding holidays and peak times The Eagle Valley Sitters app streamlines booking babysitters, dog walkers, and pet sitters. </p>
+                        <p class="text-italic-small"> *excluding holidays and peak times The Eagle Valley Sitters app streamlines booking {{ features.petSitting ? 'babysitters, dog walkers, and pet sitters' : 'babysitters' }}. </p>
 
                     </div>
                     <div class="app-buttons">
@@ -164,3 +164,7 @@
 }
 
 </style>
+
+<script setup>
+const { features } = useAppConfig()
+</script>
