@@ -1,6 +1,9 @@
 <template>
-  <NuxtLayout>
-    
+  <div>
+  <!-- Portal pages render completely standalone, no main site chrome -->
+  <NuxtPage v-if="isPortal" />
+
+  <NuxtLayout v-else>
     <div id="app">
       <!-- <div v-if="comingsoon === true">
       <v-container fluid style="background-color:#fff; height:100vh;">
@@ -101,6 +104,8 @@
         </nav>
         <!-- /navbar ends -->
         <NuxtPage />
+        <EditModeBar />
+        <ToastNotifications />
         <!-- Footer -->
         <div class="container-fluid cloud-divider">
           <!-- Clouds SVG Divider -->
@@ -159,7 +164,7 @@
           <!-- / container -->
           <hr>
           <p>Copyright © 2023 / Website Developed by <a href="https://dublowdigital.com">DubLow Digital</a></p>
-          <p><a href="/privacy">Privacy Policy</a>.</p>
+          <p><a href="/privacy">Privacy Policy</a> - <NuxtLink to="/portal">Portal</NuxtLink></p>
           <p><a href="https://eaglevalleysitters.enginehire.io/login/195">Account Login</a>
             -
             <a href="https://play.google.com/store/apps/details?id=com.ionic.eaglevalleysitters">Android App</a>
@@ -176,8 +181,9 @@
       </div> <!-- /page width -->
     </div>
   </NuxtLayout>
+  </div>
 </template>
 <script setup>
-// Logo swap is handled in CSS via <picture><source media="..."> in the
-// template. No JS needed.
+const route = useRoute()
+const isPortal = computed(() => route.path.startsWith('/portal'))
 </script>

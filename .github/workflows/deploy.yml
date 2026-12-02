@@ -22,6 +22,21 @@ jobs:
 
       - name: Build
         run: npm run generate
+        env:
+          NUXT_PUBLIC_FIREBASE_API_KEY: ${{ secrets.NUXT_PUBLIC_FIREBASE_API_KEY }}
+          NUXT_PUBLIC_FIREBASE_AUTH_DOMAIN: ${{ secrets.NUXT_PUBLIC_FIREBASE_AUTH_DOMAIN }}
+          NUXT_PUBLIC_FIREBASE_PROJECT_ID: ${{ secrets.NUXT_PUBLIC_FIREBASE_PROJECT_ID }}
+          NUXT_PUBLIC_FIREBASE_STORAGE_BUCKET: ${{ secrets.NUXT_PUBLIC_FIREBASE_STORAGE_BUCKET }}
+          NUXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.NUXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID }}
+          NUXT_PUBLIC_FIREBASE_APP_ID: ${{ secrets.NUXT_PUBLIC_FIREBASE_APP_ID }}
+
+      # Guard against a build that exits early without copying assets
+      # (it reports success but deploys a page with no CSS, JS or images).
+      - name: Verify build output
+        run: |
+          test -d .output/public/_nuxt || { echo "::error::.output/public/_nuxt is missing"; exit 1; }
+          test -f .output/public/css/style.css || { echo "::error::public assets were not copied"; exit 1; }
+          echo "Files in .output/public: $(find .output/public -type f | wc -l)"
 
       - name: Deploy to Production
         if: github.ref == 'refs/heads/main'
